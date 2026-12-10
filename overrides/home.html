@@ -1,0 +1,201 @@
+{% extends "main.html" %}
+
+{# Published lectures: (number, title, page slug, file slug, YouTube ID, duration, one-line blurb). Empty until Lecture 1. #}
+{% set lectures = [
+] %}
+
+{# Units: (title, range, topics, ready, first lecture, last lecture) #}
+{% set modules = [
+  ("Vectors and linear systems", "Lectures 1–7", "Vectors in Rⁿ, linear combinations, dot products, elimination, matrix algebra, inverses, transposes, linear models", false, 1, 7),
+  ("Vector spaces and subspaces", "Lectures 8–14", "Subspaces, column space and null space, rank, independence, basis and dimension, the four fundamental subspaces", false, 8, 14),
+  ("Linear transformations", "Lectures 15–19", "Kernel and range, matrices in any basis, change of basis, similar matrices, rotations, reflections and projections", false, 15, 19),
+  ("Determinants", "Lectures 20–23", "The determinant from its properties, cofactor expansion, det(AB) = det A det B, signed area and volume", false, 20, 23),
+  ("Eigenvalues and eigenvectors", "Lectures 24–30", "Diagonalization, matrix powers, difference equations, complex eigenvalues, the Jordan form, Markov chains and PageRank", false, 24, 30),
+  ("Inner products and orthogonality", "Lectures 31–36", "Inner product spaces, cosine similarity, projections, least squares, linear regression, Gram–Schmidt and QR", false, 31, 36),
+  ("Symmetric matrices and the SVD", "Lectures 37–40", "The spectral theorem, quadratic forms, positive definite matrices, the singular value decomposition, image compression", false, 37, 40),
+] %}
+
+{% block tabs %}
+  {{ super() }}
+  <section class="nmh-hero">
+    <div class="nmh-hero__inner">
+      <div class="nmh-hero__text">
+        <p class="nmh-kicker">Open course · Starts late January 2027</p>
+        <h1 class="nmh-title">Linear Algebra</h1>
+        <p class="nmh-lede">Animated lectures on vectors, matrices and the spaces they act on, from solving linear systems to eigenvalues and the singular value decomposition. Every lecture will come with written notes and an interactive practice set.</p>
+        <div class="nmh-cta">
+          <a class="nmh-btn nmh-btn--primary" href="{{ 'outline/' | url }}">See the course outline</a>
+          <a class="nmh-btn nmh-btn--ghost" href="#syllabus">Browse the units</a>
+        </div>
+        <p class="nmh-author">By Biswarup Biswas · <a href="https://biswarupbiswas.github.io/numerical-methods/">Also: Numerical Methods</a></p>
+      </div>
+      <figure class="nmh-hero__figure" aria-label="A matrix transforming the plane, with its eigenvector directions">
+        <canvas id="lah-grid" width="560" height="420"></canvas>
+        <figcaption>A matrix moves the whole plane. Vectors on the dashed lines only stretch: they are the eigenvectors.</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="nmh-stats" aria-label="Course at a glance">
+    <div class="nmh-stats__inner">
+      <div class="nmh-stat"><span class="nmh-stat__num">Jan 2027</span><span class="nmh-stat__label">first lecture</span></div>
+      <div class="nmh-stat"><span class="nmh-stat__num">40</span><span class="nmh-stat__label">lectures planned</span></div>
+      <div class="nmh-stat"><span class="nmh-stat__num">7</span><span class="nmh-stat__label">units</span></div>
+      <div class="nmh-stat"><span class="nmh-stat__num">9</span><span class="nmh-stat__label">practice tasks per lecture</span></div>
+    </div>
+  </section>
+{% endblock %}
+
+{% block site_nav %}{% endblock %}
+
+{% block content %}
+  <section class="nmh-section" id="syllabus">
+    <div class="nmh-section__head">
+      <p class="nmh-kicker nmh-kicker--dark">Syllabus</p>
+      <h2>Seven units, from vectors to the SVD</h2>
+      <p class="nmh-section__lede">The course follows a first university course in linear algebra. Lectures appear here as they are published, starting with Unit 1 in late January 2027. The <a href="{{ 'outline/' | url }}">course outline</a> lists all forty lecture topics.</p>
+    </div>
+
+    <ol class="nmh-modules">
+      {% for title, range, topics, ready, first, last in modules %}
+      {% set started = lectures | selectattr(0, ">=", first) | selectattr(0, "<=", last) | list | length > 0 %}
+      <li class="nmh-module {% if ready or started %}is-ready{% endif %}">
+        <div class="nmh-module__row">
+          <span class="nmh-module__num">{{ "%02d" | format(loop.index) }}</span>
+          <div class="nmh-module__text">
+            <h3>{{ title }}</h3>
+            <p>{{ topics }}</p>
+          </div>
+          <span class="nmh-module__range">{{ range }}</span>
+          <span class="nmh-pill {% if ready %}nmh-pill--ready{% elif started %}nmh-pill--progress{% endif %}">{% if ready %}Available{% elif started %}In progress{% else %}Coming{% endif %}</span>
+        </div>
+        {% if ready or started %}
+        <div class="nmh-lectures">
+          {% for n, name, page, thumb, vid, dur, blurb in lectures if first <= n <= last %}
+          <article class="nmh-card">
+            <a class="nmh-card__media" href="{{ ('lectures/' ~ page ~ '/') | url }}">
+              <img src="{{ ('assets/thumbnails/' ~ thumb ~ '.png') | url }}" alt="Lecture {{ n }}: {{ name }}" loading="lazy">
+              <span class="nmh-card__dur">{{ dur }}</span>
+            </a>
+            <div class="nmh-card__body">
+              <p class="nmh-card__num">Lecture {{ n }}</p>
+              <h4><a href="{{ ('lectures/' ~ page ~ '/') | url }}">{{ name }}</a></h4>
+              <p class="nmh-card__blurb">{{ blurb }}</p>
+              <div class="nmh-card__links">
+                {% if vid %}<a href="https://www.youtube.com/watch?v={{ vid }}">Watch</a>{% endif %}
+                <a href="{{ ('lectures/' ~ page ~ '/') | url }}">Notes</a>
+                <a href="{{ ('practice/' ~ thumb ~ '.html') | url }}">Practise</a>
+              </div>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+
+  <section class="nmh-section nmh-how">
+    <div class="nmh-section__head">
+      <p class="nmh-kicker nmh-kicker--dark">How each lecture works</p>
+      <h2>Watch, read, practise</h2>
+    </div>
+    <ol class="nmh-steps">
+      <li><span class="nmh-steps__n">1</span><h3>Watch</h3><p>An animated video builds the idea step by step: vectors moving, grids being transformed, worked examples done by hand.</p></li>
+      <li><span class="nmh-steps__n">2</span><h3>Read</h3><p>The notes collect the definitions, theorems, proofs and worked examples in one place.</p></li>
+      <li><span class="nmh-steps__n">3</span><h3>Practise</h3><p>Nine short interactive tasks with live pictures, hints and instant feedback. Progress is saved as you go.</p></li>
+    </ol>
+  </section>
+
+  <section class="nmh-section" id="before">
+    <div class="nmh-section__head">
+      <p class="nmh-kicker nmh-kicker--dark">Before you start</p>
+      <h2>What you need</h2>
+    </div>
+    <ol class="nmh-steps">
+      <li><h3>Background</h3><p>School mathematics: solving two equations in two unknowns, coordinates in the plane, and a little algebra. Everything else is built from the start.</p></li>
+      <li><h3>Textbook</h3><p>The lectures follow Gilbert Strang, <em>Introduction to Linear Algebra</em>, 6th edition (2023). Lay, Lay and McDonald, and Hoffman and Kunze are good further reading.</p></li>
+      <li><h3>Pace</h3><p>New lectures appear regularly from late January 2027. Each one builds on the previous ones, so it is best to follow them in order.</p></li>
+    </ol>
+  </section>
+
+  <section class="nmh-final">
+    <h2>Lecture 1: Vectors and linear combinations</h2>
+    <p>The course opens in late January 2027 with vectors in \(\mathbb{R}^n\) and the question that drives everything after it: which vectors can you reach as \(c\,\mathbf{u} + d\,\mathbf{v}\)?</p>
+    <a class="nmh-btn nmh-btn--primary" href="{{ 'outline/' | url }}">Read the course outline</a>
+  </section>
+
+  <script>
+  (function () {
+    const cv = document.getElementById("lah-grid");
+    if (!cv) return;
+    const ctx = cv.getContext("2d");
+    // A = [[1.5, 0.5], [0.5, 1.5]]: eigenvalue 2 along (1, 1), eigenvalue 1 along (1, -1).
+    const A = [[1.5, 0.5], [0.5, 1.5]];
+    const R = 4.2;  // half-width of the visible plane
+    let W = 0, H = 0, S = 1;
+    const X = x => W / 2 + x * S, Y = y => H / 2 - y * S;
+    function size() {
+      const r = cv.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+      W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+      S = Math.min(W, H) / (2 * R);
+    }
+    const ease = u => u < 0 ? 0 : u > 1 ? 1 : u * u * (3 - 2 * u);
+    // M(s) = (1 - s) I + s A
+    const map = (s, x, y) => [x + s * ((A[0][0] - 1) * x + A[0][1] * y), y + s * (A[1][0] * x + (A[1][1] - 1) * y)];
+    function line(s, x0, y0, x1, y1) {
+      ctx.beginPath();
+      for (let i = 0; i <= 24; i++) {
+        const u = i / 24, [px, py] = map(s, x0 + (x1 - x0) * u, y0 + (y1 - y0) * u);
+        i ? ctx.lineTo(X(px), Y(py)) : ctx.moveTo(X(px), Y(py));
+      }
+      ctx.stroke();
+    }
+    function arrow(x, y, col) {
+      const ang = Math.atan2(-(y), x), len = Math.hypot(x, y) * S, h = 10;
+      ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 3.5;
+      ctx.beginPath(); ctx.moveTo(X(0), Y(0)); ctx.lineTo(X(x) - h * 0.8 * Math.cos(ang), Y(y) - h * 0.8 * Math.sin(ang)); ctx.stroke();
+      if (len < 2) return;
+      ctx.beginPath(); ctx.moveTo(X(x), Y(y));
+      ctx.lineTo(X(x) - h * Math.cos(ang - 0.4), Y(y) - h * Math.sin(ang - 0.4));
+      ctx.lineTo(X(x) - h * Math.cos(ang + 0.4), Y(y) - h * Math.sin(ang + 0.4));
+      ctx.closePath(); ctx.fill();
+    }
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let t0 = null;
+    function frame(ts) {
+      if (t0 === null) t0 = ts;
+      const t = reduce ? 3 : ((ts - t0) / 1000) % 8;
+      // 0-1 s rest, 1-3.5 s transform, 3.5-6 s hold, 6-7.5 s back, 7.5-8 s rest
+      const s = reduce ? 1 : t < 1 ? 0 : t < 3.5 ? ease((t - 1) / 2.5) : t < 6 ? 1 : t < 7.5 ? 1 - ease((t - 6) / 1.5) : 0;
+      ctx.clearRect(0, 0, W, H);
+      // fixed background grid
+      ctx.strokeStyle = "rgba(255,255,255,0.06)"; ctx.lineWidth = 1;
+      for (let k = -8; k <= 8; k++) { line(0, k, -8, k, 8); line(0, -8, k, 8, k); }
+      // eigen directions
+      ctx.setLineDash([6, 6]); ctx.lineWidth = 1.5;
+      ctx.strokeStyle = "rgba(242,139,130,0.75)"; line(0, -8, -8, 8, 8);
+      ctx.strokeStyle = "rgba(242,139,130,0.45)"; line(0, -8, 8, 8, -8);
+      ctx.setLineDash([]);
+      // moving grid
+      ctx.strokeStyle = "rgba(138,180,248,0.45)"; ctx.lineWidth = 1.2;
+      for (let k = -6; k <= 6; k++) { if (k) { line(s, k, -8, k, 8); line(s, -8, k, 8, k); } }
+      ctx.strokeStyle = "rgba(255,255,255,0.55)"; ctx.lineWidth = 1.8;
+      line(s, -8, 0, 8, 0); line(s, 0, -8, 0, 8);
+      // image of the unit square
+      const sq = [[0, 0], [1, 0], [1, 1], [0, 1]].map(([x, y]) => map(s, x, y));
+      ctx.fillStyle = "rgba(253,214,99,0.16)"; ctx.beginPath();
+      sq.forEach(([x, y], i) => i ? ctx.lineTo(X(x), Y(y)) : ctx.moveTo(X(x), Y(y))); ctx.closePath(); ctx.fill();
+      // eigenvector samples: stay on their lines
+      const e1 = map(s, 1, 1), e2 = map(s, 1, -1);
+      arrow(e1[0], e1[1], "#f28b82"); arrow(e2[0], e2[1], "rgba(242,139,130,0.8)");
+      // basis vectors
+      const i1 = map(s, 1, 0), j1 = map(s, 0, 1);
+      arrow(i1[0], i1[1], "#fdd663"); arrow(j1[0], j1[1], "#81c995");
+      ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(X(0), Y(0), 3.5, 0, 7); ctx.fill();
+      if (!reduce) requestAnimationFrame(frame);
+    }
+    size(); addEventListener("resize", size); requestAnimationFrame(frame);
+  })();
+  </script>
+{% endblock %}
