@@ -1,6 +1,6 @@
 {% extends "main.html" %}
 
-{# Published lectures: (number, title, page slug, file slug, YouTube ID, duration, one-line blurb). Empty until Lecture 1. #}
+{# Lectures with notes posted: (number, title, page slug, one-line blurb). Empty until Lecture 1. #}
 {% set lectures = [
 ] %}
 
@@ -20,9 +20,9 @@
   <section class="nmh-hero">
     <div class="nmh-hero__inner">
       <div class="nmh-hero__text">
-        <p class="nmh-kicker">Open course · Starts late January 2027</p>
+        <p class="nmh-kicker">MA1203 · Spring 2027</p>
         <h1 class="nmh-title">Linear Algebra</h1>
-        <p class="nmh-lede">Animated lectures on vectors, matrices and the spaces they act on, from solving linear systems to eigenvalues and the singular value decomposition. Every lecture will come with written notes and an interactive practice set.</p>
+        <p class="nmh-lede">A first course on vectors, matrices and the spaces they act on, from solving linear systems to eigenvalues and the singular value decomposition. Taught in the classroom, with lecture notes posted here.</p>
         <div class="nmh-cta">
           <a class="nmh-btn nmh-btn--primary" href="{{ 'outline/' | url }}">See the course outline</a>
           <a class="nmh-btn nmh-btn--ghost" href="#syllabus">Browse the units</a>
@@ -40,7 +40,7 @@
       <div class="nmh-stat"><span class="nmh-stat__num">Jan 2027</span><span class="nmh-stat__label">first lecture</span></div>
       <div class="nmh-stat"><span class="nmh-stat__num">40</span><span class="nmh-stat__label">lectures planned</span></div>
       <div class="nmh-stat"><span class="nmh-stat__num">7</span><span class="nmh-stat__label">units</span></div>
-      <div class="nmh-stat"><span class="nmh-stat__num">9</span><span class="nmh-stat__label">practice tasks per lecture</span></div>
+      <div class="nmh-stat"><span class="nmh-stat__num">5</span><span class="nmh-stat__label">tutorial sheets</span></div>
     </div>
   </section>
 {% endblock %}
@@ -52,7 +52,7 @@
     <div class="nmh-section__head">
       <p class="nmh-kicker nmh-kicker--dark">Syllabus</p>
       <h2>Seven units, from vectors to the SVD</h2>
-      <p class="nmh-section__lede">The course follows a first university course in linear algebra. Lectures appear here as they are published, starting with Unit 1 in late January 2027. The <a href="{{ 'outline/' | url }}">course outline</a> lists all forty lecture topics.</p>
+      <p class="nmh-section__lede">This is a first university course in linear algebra. Classes begin with Unit 1 in late January 2027, and the notes for each lecture are posted here as the course goes on. The <a href="{{ 'outline/' | url }}">course outline</a> lists all forty lecture topics.</p>
     </div>
 
     <ol class="nmh-modules">
@@ -70,20 +70,14 @@
         </div>
         {% if ready or started %}
         <div class="nmh-lectures">
-          {% for n, name, page, thumb, vid, dur, blurb in lectures if first <= n <= last %}
+          {% for n, name, page, blurb in lectures if first <= n <= last %}
           <article class="nmh-card">
-            <a class="nmh-card__media" href="{{ ('lectures/' ~ page ~ '/') | url }}">
-              <img src="{{ ('assets/thumbnails/' ~ thumb ~ '.png') | url }}" alt="Lecture {{ n }}: {{ name }}" loading="lazy">
-              <span class="nmh-card__dur">{{ dur }}</span>
-            </a>
             <div class="nmh-card__body">
               <p class="nmh-card__num">Lecture {{ n }}</p>
               <h4><a href="{{ ('lectures/' ~ page ~ '/') | url }}">{{ name }}</a></h4>
               <p class="nmh-card__blurb">{{ blurb }}</p>
               <div class="nmh-card__links">
-                {% if vid %}<a href="https://www.youtube.com/watch?v={{ vid }}">Watch</a>{% endif %}
                 <a href="{{ ('lectures/' ~ page ~ '/') | url }}">Notes</a>
-                <a href="{{ ('practice/' ~ thumb ~ '.html') | url }}">Practise</a>
               </div>
             </div>
           </article>
@@ -95,18 +89,6 @@
     </ol>
   </section>
 
-  <section class="nmh-section nmh-how">
-    <div class="nmh-section__head">
-      <p class="nmh-kicker nmh-kicker--dark">How each lecture works</p>
-      <h2>Watch, read, practise</h2>
-    </div>
-    <ol class="nmh-steps">
-      <li><span class="nmh-steps__n">1</span><h3>Watch</h3><p>An animated video builds the idea step by step: vectors moving, grids being transformed, worked examples done by hand.</p></li>
-      <li><span class="nmh-steps__n">2</span><h3>Read</h3><p>The notes collect the definitions, theorems, proofs and worked examples in one place.</p></li>
-      <li><span class="nmh-steps__n">3</span><h3>Practise</h3><p>Nine short interactive tasks with live pictures, hints and instant feedback. Progress is saved as you go.</p></li>
-    </ol>
-  </section>
-
   <section class="nmh-section" id="before">
     <div class="nmh-section__head">
       <p class="nmh-kicker nmh-kicker--dark">Before you start</p>
@@ -115,7 +97,7 @@
     <ol class="nmh-steps">
       <li><h3>Background</h3><p>School mathematics: solving two equations in two unknowns, coordinates in the plane, and a little algebra. Everything else is built from the start.</p></li>
       <li><h3>Textbook</h3><p>The lectures follow Gilbert Strang, <em>Introduction to Linear Algebra</em>, 6th edition (2023). Lay, Lay and McDonald, and Hoffman and Kunze are good further reading.</p></li>
-      <li><h3>Pace</h3><p>New lectures appear regularly from late January 2027. Each one builds on the previous ones, so it is best to follow them in order.</p></li>
+      <li><h3>Pace</h3><p>Classes start in late January 2027. Each lecture builds on the previous ones, so it is best to keep up week by week.</p></li>
     </ol>
   </section>
 

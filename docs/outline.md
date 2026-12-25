@@ -2,7 +2,7 @@
 title: Course outline
 ---
 
-<p class="nm-eyebrow">Linear Algebra · Starts late January 2027</p>
+<p class="nm-eyebrow">MA1203 Linear Algebra · Spring 2027</p>
 
 # Course outline
 
@@ -10,8 +10,8 @@ This is a first course in linear algebra, taught as mathematics: precise definit
 worked examples done by hand. Applications such as computer graphics, web search and data fitting show where the
 ideas are used, but the mathematics always comes first.
 
-The course has forty lectures in seven units. Lectures are published one at a time from late January 2027, each with
-a video, written notes and a practice page, and appear on the [home page](index.md) as they go live.
+The course has forty lectures in seven units, taught in the classroom from late January 2027, with five tutorial
+sheets. The notes for each lecture are posted on the [home page](index.md) as the course goes on.
 
 <div class="nm-key" markdown>
 #### At a glance
@@ -112,10 +112,3 @@ By the end of the course you will be able to:
 | 38 | Positive definite matrices; \(A^{\mathsf T}A\) is positive semidefinite |
 | 39 | The singular value decomposition: rotation, scaling, rotation |
 | 40 | Low-rank approximation and image compression |
-
-## Each lecture
-
-- **Video.** An animated lecture that builds the idea graphically: vectors combining, grids being transformed,
-  subspaces drawn in space, and worked examples done step by step.
-- **Notes.** The definitions, theorems, proofs and worked examples of the lecture in one page.
-- **Practice.** Nine short interactive tasks with live pictures, hints and instant feedback.

@@ -1,4 +1,4 @@
-/* Palette shared with the videos: navy bar, blue curves, gold brackets, green/red signs. */
+/* Palette: navy bar, blue curves, gold brackets, green/red signs. */
 :root, [data-md-color-scheme="default"] {
   --md-primary-fg-color: #0e1a33;
   --md-primary-fg-color--light: #1c2b4d;
@@ -42,7 +42,6 @@
 .md-typeset .nm-eyebrow + h1 { margin-top: 0; }
 
 /* Lecture page */
-.nm-video { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; border-radius: 10px; background: #000; }
 .nm-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.1rem 0 1.6rem; }
 .nm-actions .md-button { margin: 0; }
 .nm-key { background: var(--nm-soft); border: 1px solid var(--nm-line); border-radius: 10px; padding: .9rem 1.2rem; margin: 1.4rem 0; }
