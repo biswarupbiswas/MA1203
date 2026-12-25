@@ -1,4 +1,4 @@
-// Render all maths with KaTeX so every page (and the practice pages) uses the same LaTeX fonts.
+// Render all maths with KaTeX so every page uses the same LaTeX fonts.
 (function () {
   const opts = {
     delimiters: [
