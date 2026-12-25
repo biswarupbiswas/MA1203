@@ -143,3 +143,6 @@
 }
 .nmh-author a { color: #fdd663; }
 .nmh-author a:hover { text-decoration: underline; }
+
+/* promo video */
+.nmh-promo { display: block; width: 100%; max-width: 48rem; height: auto; aspect-ratio: 16 / 9; margin: 0 auto; border-radius: 10px; background: #0f1117; }
