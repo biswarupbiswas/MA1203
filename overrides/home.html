@@ -25,7 +25,7 @@
         <p class="nmh-lede">A first course on vectors, matrices and the spaces they act on, from solving linear systems to eigenvalues and the singular value decomposition. Taught in the classroom, with lecture notes posted here.</p>
         <div class="nmh-cta">
           <a class="nmh-btn nmh-btn--primary" href="{{ 'outline/' | url }}">See the course outline</a>
-          <a class="nmh-btn nmh-btn--ghost" href="#syllabus">Browse the units</a>
+          <a class="nmh-btn nmh-btn--ghost" href="#why">Why learn it?</a>
         </div>
         <p class="nmh-author">By Biswarup Biswas · <a href="https://biswarupbiswas.github.io/numerical-methods/">Also: Numerical Methods</a></p>
       </div>
@@ -48,6 +48,18 @@
 {% block site_nav %}{% endblock %}
 
 {% block content %}
+  <section class="nmh-section" id="why">
+    <div class="nmh-section__head">
+      <p class="nmh-kicker nmh-kicker--dark">Why this course</p>
+      <h2>Why learn linear algebra?</h2>
+      <p class="nmh-section__lede">Search results, photos, games, data and neural networks all rest on the same mathematics. This two-minute video shows where.</p>
+    </div>
+    <video class="nmh-promo" controls playsinline preload="none" width="1920" height="1080" poster="{{ 'assets/video/why-linear-algebra.jpg' | url }}" aria-label="Why learn linear algebra?">
+      <source src="{{ 'assets/video/why-linear-algebra.mp4' | url }}" type="video/mp4">
+      <track kind="captions" srclang="en" label="English" src="{{ 'assets/video/why-linear-algebra.vtt' | url }}">
+    </video>
+  </section>
+
   <section class="nmh-section" id="syllabus">
     <div class="nmh-section__head">
       <p class="nmh-kicker nmh-kicker--dark">Syllabus</p>

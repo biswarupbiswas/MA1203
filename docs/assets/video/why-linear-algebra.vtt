@@ -1,0 +1,103 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.504
+You search the web, and the best page comes first.
+
+00:00:03.504 --> 00:00:08.130
+You send a photo, and the file shrinks, but the picture survives.
+
+00:00:08.130 --> 00:00:11.494
+You play a game, and a whole car turns at once.
+
+00:00:11.494 --> 00:00:14.928
+Behind all three is one subject: linear algebra.
+
+00:00:15.417 --> 00:00:20.003
+Start with three measured points, and look for a curve through them.
+
+00:00:20.003 --> 00:00:25.736
+Each point gives one equation, so we have three equations for three unknown numbers.
+
+00:00:25.736 --> 00:00:29.648
+Solve them, and the curve is y = 1 + x².
+
+00:00:29.648 --> 00:00:31.941
+Three unknowns is school algebra.
+
+00:00:31.941 --> 00:00:37.809
+Real models have thousands, and linear algebra gives one method that handles them all.
+
+00:00:38.300 --> 00:00:39.229
+Now a picture.
+
+00:00:39.229 --> 00:00:45.267
+This small table of four numbers is a matrix, and it turns every point of the car at once.
+
+00:00:45.267 --> 00:00:48.319
+Change the numbers, and the car is reflected.
+
+00:00:48.319 --> 00:00:50.973
+Change them again, and it is stretched.
+
+00:00:50.973 --> 00:00:55.021
+One number, the determinant, tells you what happens to area.
+
+00:00:55.021 --> 00:00:57.476
+Here it is two, so the area doubles.
+
+00:00:57.967 --> 00:00:59.732
+How do you rank web pages?
+
+00:00:59.732 --> 00:01:03.196
+A page is important if important pages link to it.
+
+00:01:03.196 --> 00:01:10.462
+That sounds circular, but give every page an equal score, let the scores flow along the links, and repeat.
+
+00:01:10.462 --> 00:01:12.838
+They settle down, and page C wins.
+
+00:01:12.838 --> 00:01:15.487
+Those final scores are an eigenvector.
+
+00:01:15.983 --> 00:01:18.642
+Real data never lies exactly on a line.
+
+00:01:18.642 --> 00:01:20.210
+So which line is best?
+
+00:01:20.210 --> 00:01:26.483
+Linear algebra finds the one with the smallest total squared error, by projecting the data.
+
+00:01:26.483 --> 00:01:31.391
+This is linear regression, one of the first models in machine learning.
+
+00:01:31.883 --> 00:01:34.614
+A grey photo is just a table of numbers.
+
+00:01:34.614 --> 00:01:40.212
+The singular value decomposition splits it into layers, the most important first.
+
+00:01:40.212 --> 00:01:46.355
+Keep only ten layers, and you still see the picture, with about one sixth of the numbers.
+
+00:01:46.850 --> 00:01:48.248
+And a neural network?
+
+00:01:48.248 --> 00:01:53.308
+Each layer multiplies a matrix by a vector, then applies a simple function.
+
+00:01:53.308 --> 00:01:56.570
+Large networks do this with billions of numbers.
+
+00:01:57.067 --> 00:02:04.186
+This course teaches the mathematics behind all of it, with its reasons, so that you can use it, and trust it.
+
+00:02:04.186 --> 00:02:06.602
+MA1203, Linear Algebra.
+
+00:02:06.602 --> 00:02:08.627
+Classes begin in late January.
+
+00:02:08.627 --> 00:02:10.195
+See you in Lecture one.
